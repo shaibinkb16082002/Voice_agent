@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python:*)"
+      "Bash(python:*)",
+      "Bash(npm install:*)",
+      "Bash(dir \"E:\\\\Work-2\\\\VoiceAgent\\\\Frontend\" /b)",
+      "Bash(timeout 10 python:*)",
+      "Bash(timeout 15 python:*)",
+      "Bash(pip install:*)",
+      "Bash(timeout:*)",
+      "Bash(powershell -Command \"cd ''E:\\\\Work-2\\\\VoiceAgent\\\\Backend\\\\voice_agent''; python api_server.py\")",
+      "Bash(curl:*)"
     ]
   }
 }

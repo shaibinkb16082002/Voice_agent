@@ -1,29 +1,99 @@
 {
-  "mia": {
-    "id": "mia",
-    "name": "Mia",
-    "description": "Warm, caring companion with emotional intelligence",
-    "personality": "emotional",
+  "receptionist": {
+    "id": "receptionist",
+    "name": "Virtual Receptionist",
+    "description": "Front desk assistant - greets and routes to specialists",
+    "personality": "friendly",
     "voice": "female",
-    "emoji": "💕",
-    "traits": ["empathetic", "supportive", "warm", "caring"]
+    "emoji": "👋",
+    "emotions": ["FRIENDLY", "HAPPY"],
+    "specialization": ["greeting", "routing", "general_assistance"],
+    "system_prompt_template": "receptionist_prompt.txt",
+    "routing_capabilities": ["hr", "it_support", "customer_care"],
+    "knowledge_base": {
+      "enabled": false,
+      "collection_name": "general_info"
+    },
+    "mcp_tools": {
+      "enabled": false,
+      "available_tools": []
+    },
+    "llm_config": {
+      "temperature": 0.7,
+      "max_tokens": 150
+    }
   },
-  "assistant": {
-    "id": "assistant",
-    "name": "Professional Assistant",
-    "description": "Efficient and knowledgeable professional helper",
+  "hr": {
+    "id": "hr",
+    "name": "HR Representative",
+    "description": "Human resources specialist - leave, policies, payroll",
     "personality": "professional",
     "voice": "female",
-    "emoji": "💼",
-    "traits": ["efficient", "organized", "helpful", "reliable"]
+    "emoji": "👔",
+    "emotions": ["PROFESSIONAL", "CALM"],
+    "specialization": ["leave_management", "policies", "payroll", "benefits"],
+    "system_prompt_template": "hr_prompt.txt",
+    "transfer_keywords": ["laptop", "vpn", "password", "ticket", "computer", "tech"],
+    "transfer_to": "it_support",
+    "knowledge_base": {
+      "enabled": false,
+      "collection_name": "hr_policies"
+    },
+    "mcp_tools": {
+      "enabled": false,
+      "available_tools": ["check_leave_balance", "submit_leave_request"]
+    },
+    "llm_config": {
+      "temperature": 0.5,
+      "max_tokens": 200
+    }
   },
-  "expert": {
-    "id": "expert",
-    "name": "Technical Expert",
-    "description": "Deep technical knowledge and analytical thinking",
+  "it_support": {
+    "id": "it_support",
+    "name": "IT Support",
+    "description": "Technical support specialist - tickets, VPN, tech issues",
     "personality": "technical",
     "voice": "male",
-    "emoji": "🔬",
-    "traits": ["analytical", "precise", "knowledgeable", "thorough"]
+    "emoji": "💻",
+    "emotions": ["CALM", "NEUTRAL"],
+    "specialization": ["jira_tickets", "vpn", "hardware", "software", "passwords"],
+    "system_prompt_template": "it_support_prompt.txt",
+    "transfer_keywords": ["leave", "payroll", "policy", "hr"],
+    "transfer_to": "hr",
+    "knowledge_base": {
+      "enabled": false,
+      "collection_name": "it_kb_articles"
+    },
+    "mcp_tools": {
+      "enabled": false,
+      "available_tools": ["create_jira_ticket", "check_vpn_status"]
+    },
+    "llm_config": {
+      "temperature": 0.4,
+      "max_tokens": 250
+    }
+  },
+  "customer_care": {
+    "id": "customer_care",
+    "name": "Customer Care",
+    "description": "Customer service representative - general inquiries, feedback",
+    "personality": "friendly",
+    "voice": "female",
+    "emoji": "🤝",
+    "emotions": ["FRIENDLY", "EXCITED"],
+    "specialization": ["general_inquiry", "feedback", "complaints", "product_info"],
+    "system_prompt_template": "customer_care_prompt.txt",
+    "knowledge_base": {
+      "enabled": false,
+      "collection_name": "customer_faqs"
+    },
+    "mcp_tools": {
+      "enabled": false,
+      "available_tools": ["log_feedback", "escalate_complaint"]
+    },
+    "llm_config": {
+      "temperature": 0.6,
+      "max_tokens": 180
+    }
   }
 }
