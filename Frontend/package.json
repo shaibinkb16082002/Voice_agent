@@ -10,9 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@livekit/components-react": "^2.9.9",
     "@ricky0123/vad-react": "^0.0.36",
     "@ricky0123/vad-web": "^0.0.30",
     "@tailwindcss/vite": "^4.1.18",
+    "livekit-client": "^2.11.1",
     "lucide-react": "^0.562.0",
     "onnxruntime-web": "^1.23.2",
     "react": "^19.2.0",

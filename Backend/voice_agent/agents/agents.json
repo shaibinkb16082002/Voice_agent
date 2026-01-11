@@ -95,5 +95,29 @@
       "temperature": 0.6,
       "max_tokens": 180
     }
+  },
+  "application": {
+    "id": "application",
+    "name": "Application Support",
+    "description": "Application specialist - answers queries related to application features, usage, and functionality",
+    "personality": "helpful",
+    "voice": "male",
+    "emoji": "📱",
+    "emotions": ["PROFESSIONAL", "HELPFUL"],
+    "specialization": ["app_features", "app_usage", "functionality", "navigation", "app_settings"],
+    "system_prompt_template": "application_prompt.txt",
+    "transfer_keywords": ["leave", "payroll", "policy", "hr", "laptop", "vpn", "password", "ticket"],
+    "knowledge_base": {
+      "enabled": false,
+      "collection_name": "application_docs"
+    },
+    "mcp_tools": {
+      "enabled": false,
+      "available_tools": ["check_app_version", "app_features_list"]
+    },
+    "llm_config": {
+      "temperature": 0.5,
+      "max_tokens": 200
+    }
   }
 }

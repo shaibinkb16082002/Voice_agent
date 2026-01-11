@@ -1,5 +1,8 @@
 """
-FastAPI server to expose the LangGraph Voice Agent as REST/WebSocket API
+FastAPI server to expose the LangGraph Voice Agent as REST API
+
+Voice communication is handled via LiveKit WebRTC (see voice_agent_livekit.py)
+WebSocket endpoint has been commented out - using LiveKit for real-time voice
 """
 import os
 import asyncio
@@ -15,7 +18,7 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 import uvicorn
 
-load_dotenv()
+load_dotenv(override=True)
 
 # Import the LangGraph orchestrator
 from langgraph_core import MultiAgentOrchestrator
@@ -330,7 +333,6 @@ async def stt_transcribe(audio: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# WebSocket for real-time communication
 @app.websocket("/ws/{session_id}")
 async def websocket_endpoint(websocket: WebSocket, session_id: str):
     """WebSocket endpoint for real-time voice agent communication"""
@@ -411,11 +413,165 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
         })
 
 
+# LiveKit Token endpoint
+class LiveKitTokenRequest(BaseModel):
+    identity: str = "user"
+    room_name: str = "voice-agent-room"
+
+
+class LiveKitTokenResponse(BaseModel):
+    token: str
+    url: str
+    room_name: str
+
+
+@app.post("/livekit/token", response_model=LiveKitTokenResponse)
+async def get_livekit_token(request: LiveKitTokenRequest):
+    """Get a LiveKit room token for WebRTC voice connection"""
+    try:
+        from livekit import api
+
+        livekit_url = os.getenv("LIVEKIT_URL", "")
+        api_key = os.getenv("LIVEKIT_API_KEY", "")
+        api_secret = os.getenv("LIVEKIT_API_SECRET", "")
+
+        if not livekit_url or not api_key or not api_secret:
+            raise HTTPException(
+                status_code=500,
+                detail="LiveKit not configured. Set LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET"
+            )
+
+        # Create access token
+        token = api.AccessToken(api_key, api_secret) \
+            .with_identity(request.identity) \
+            .with_grants(api.VideoGrants(
+                room_join=True,
+                room=request.room_name
+            )) \
+            .to_jwt()
+
+        return LiveKitTokenResponse(
+            token=token,
+            url=livekit_url,
+            room_name=request.room_name
+        )
+
+    except ImportError:
+        raise HTTPException(status_code=500, detail="LiveKit SDK not installed")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/livekit/status")
+async def get_livekit_status():
+    """Check if LiveKit is configured and agent is running"""
+    livekit_url = os.getenv("LIVEKIT_URL", "")
+    api_key = os.getenv("LIVEKIT_API_KEY", "")
+
+    return {
+        "configured": bool(livekit_url and api_key),
+        "url": livekit_url if livekit_url else None,
+        "room_name": os.getenv("LIVEKIT_ROOM_NAME", "voice-agent-room")
+    }
+
+
+class DispatchAgentRequest(BaseModel):
+    room_name: str = "voice-agent-room"
+    agent_name: str = "multi-agent-voice-assistant"
+
+
+@app.post("/livekit/dispatch")
+async def dispatch_agent(request: DispatchAgentRequest):
+    """Dispatch an agent to a room
+
+    For local development with LiveKit Cloud, we spawn the agent directly
+    instead of using dispatch (which requires cloud-deployed agents).
+    """
+    try:
+        livekit_url = os.getenv("LIVEKIT_URL", "")
+        api_key = os.getenv("LIVEKIT_API_KEY", "")
+        api_secret = os.getenv("LIVEKIT_API_SECRET", "")
+
+        if not all([livekit_url, api_key, api_secret]):
+            raise HTTPException(status_code=500, detail="LiveKit not configured")
+
+        # For local development with cloud LiveKit, spawn agent directly
+        print(f"[LiveKit] Spawning agent for room: {request.room_name}")
+
+        # Import and run agent connection in background
+        import asyncio
+        asyncio.create_task(_spawn_agent_for_room(request.room_name))
+
+        return {
+            "status": "ok",
+            "room_name": request.room_name,
+            "agent_name": request.agent_name,
+            "dispatch_id": "direct-spawn"
+        }
+
+    except Exception as e:
+        print(f"[LiveKit] Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+async def _spawn_agent_for_room(room_name: str):
+    """Spawn an agent directly in a room (for local dev with LiveKit Cloud)"""
+    try:
+        from voice_agent_livekit import entrypoint
+        from livekit.agents import JobContext, JobRequest
+        from livekit import rtc
+
+        # Create a mock context to run the entrypoint
+        # This simulates what the worker would do, but run directly
+        print(f"[LiveKit] Starting direct agent spawn for room: {room_name}")
+
+        livekit_url = os.getenv("LIVEKIT_URL", "")
+        api_key = os.getenv("LIVEKIT_API_KEY", "")
+        api_secret = os.getenv("LIVEKIT_API_SECRET", "")
+
+        # Create room instance
+        room = rtc.Room()
+
+        # Connect to room with agent identity
+        token_url = livekit_url.replace("wss://", "https://").replace("ws://", "http://")
+        from livekit import api as livekit_api
+
+        # Generate token for agent
+        token = livekit_api.AccessToken(api_key, api_secret) \
+            .with_identity(f"agent-{room_name}") \
+            .with_name("Voice Agent") \
+            .with_grants(livekit_api.VideoGrants(
+                room_join=True,
+                room=room_name,
+            )).to_jwt()
+
+        # Connect to room
+        await room.connect(livekit_url, token)
+        print(f"[LiveKit] Agent connected to room: {room_name}")
+
+        # Create a simple context object
+        class SimpleContext:
+            def __init__(self, room):
+                self.room = room
+
+            async def connect(self):
+                pass  # Already connected
+
+        ctx = SimpleContext(room)
+
+        # Run the entrypoint
+        await entrypoint(ctx)
+
+    except Exception as e:
+        print(f"[LiveKit] Error spawning agent: {e}")
+        import traceback
+        traceback.print_exc()
+
+
 if __name__ == "__main__":
     uvicorn.run(
-        "api_server:app",
+        app,  # Changed from "api_server:app" to app object directly
         host="0.0.0.0",
         port=8000,
-        reload=True
+        reload=False  # Disabled reload to fix route registration issue
     )
-# Force reload trigger

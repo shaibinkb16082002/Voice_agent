@@ -1,0 +1,13 @@
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit-server
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    command: --dev --bind 0.0.0.0
+    restart: unless-stopped
+
+# Note: The voice agent runs outside Docker on the host machine
+# Start it with: python voice_agent_livekit_v2.py dev

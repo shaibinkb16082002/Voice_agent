@@ -1,0 +1,18 @@
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+# Development keys (do not use in production)
+keys:
+  devkey: secret
+
+# WebRTC configuration
+rtc:
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: false
+  node_ip: "127.0.0.1"
+
+# Logging
+logging:
+  level: info

@@ -98,9 +98,9 @@ class MultiAgentOrchestrator:
         """Force-set the current agent
 
         Args:
-            agent_id: Agent to switch to (receptionist, hr, it_support, customer_care)
+            agent_id: Agent to switch to (receptionist, hr, it_support, customer_care, application)
         """
-        valid_agents = ["receptionist", "hr", "it_support", "customer_care"]
+        valid_agents = ["receptionist", "hr", "it_support", "customer_care", "application"]
         if agent_id in valid_agents:
             self.state["current_agent"] = agent_id
             self.state["previous_agent"] = self.state.get("current_agent", "receptionist")
@@ -211,7 +211,7 @@ def get_available_agents() -> List[Dict[str, Any]]:
     from agents import manager
 
     agents = []
-    for agent_id in ["receptionist", "hr", "it_support", "customer_care"]:
+    for agent_id in ["receptionist", "hr", "it_support", "customer_care", "application"]:
         config = manager.get_agent_config(agent_id)
         if config:
             agents.append({

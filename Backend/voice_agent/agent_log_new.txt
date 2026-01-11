@@ -1,0 +1,910 @@
+2026-01-10 19:44:46,198 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:44:46,307 - __main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:44:46,632 - __main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:44:46,983 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:44:46,983 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:44:46,992 - asyncio - DEBUG - Using proactor: IocpProactor
+
+============================================================
+     LANGGRAPH MULTI-AGENT VOICE SYSTEM (LiveKit)
+============================================================
+
+  Production-ready WebRTC voice agent with intelligent routing
+
+  Agents:
+    * Receptionist - Greets and routes your request
+    * HR Agent - Leave, policies, payroll
+    * IT Support - Tickets, VPN, technical issues
+    * Customer Care - General inquiries, feedback
+
+  Features:
+    - WebRTC full-duplex communication
+    - Interruption handling
+    - Multi-platform (web, mobile, phone)
+    - Emotion-based voice differentiation
+    - Conversation history preservation
+
+============================================================
+
+
+Starting in development mode...
+Auto-reload enabled. Press Ctrl+C to stop.
+
+Connecting to: wss://voice-1urwis4j.livekit.cloud
+Agent will auto-join any room when participants connect
+    19:44:46.992 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:44:46,999 - livekit.agents - DEV - Watching E:\Work-2\VoiceAgent\Backend\voice_agent
+    19:44:46.999 DEV    livekit.agents     Watching                            
+                                           E:\Work-2\VoiceAgent\Backend\voic…  
+2026-01-10 19:44:49,800 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:44:49,949 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:44:50,417 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:44:50,429 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:44:50,430 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:44:50,431 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:44:50.431 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:44:50,446 - livekit.agents - INFO - starting worker
+    19:44:50.446 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:44:50,450 - livekit.agents - INFO - HTTP server listening on :58462
+    19:44:50.450 INFO   livekit.agents     HTTP server listening on :58462  
+2026-01-10 19:44:51,202 - livekit.agents - INFO - registered worker
+    19:44:51.202 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_eLsFvnak5HRA", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:47:38,778 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:47:39,082 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:47:40,131 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:47:40,152 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:47:40,153 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:47:40,154 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:47:40.154 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:47:40,175 - livekit.agents - INFO - starting worker
+    19:47:40.175 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:47:40,182 - livekit.agents - INFO - HTTP server listening on :52160
+    19:47:40.182 INFO   livekit.agents     HTTP server listening on :52160  
+2026-01-10 19:47:40,181 - livekit.agents - ERROR - Error in _read_ipc_task
+Traceback (most recent call last):
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\asyncio\streams.py", line 767, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\log.py", line 16, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\cli\watcher.py", line 135, in _read_ipc_task
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+    19:47:40.181 ERROR  livekit.agents     Error in _read_ipc_task  
+Traceback (most recent call last):
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\asyncio\streams.py", line 767, in 
+readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected 
+bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\log.py", line 16, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\cli\watcher.py", line 135, in _read_ipc_task
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+2026-01-10 19:47:40,916 - livekit.agents - INFO - registered worker
+    19:47:40.916 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_CfK6XdZrSTFt", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:49:45,879 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:49:46,211 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:49:47,209 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:49:47,228 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:49:47,229 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:49:47,230 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:49:47.230 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:49:47,249 - livekit.agents - INFO - starting worker
+    19:49:47.249 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:49:47,255 - livekit.agents - INFO - HTTP server listening on :55349
+    19:49:47.255 INFO   livekit.agents     HTTP server listening on :55349  
+2026-01-10 19:49:47,993 - livekit.agents - INFO - registered worker
+    19:49:47.993 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_QLuW7evky9kD", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:51:51,126 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:51:51,466 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:51:52,664 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:51:52,683 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:51:52,684 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:51:52.684 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:51:52,707 - livekit.agents - INFO - starting worker
+    19:51:52.707 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:51:52,716 - livekit.agents - INFO - HTTP server listening on :64872
+    19:51:52.716 INFO   livekit.agents     HTTP server listening on :64872  
+2026-01-10 19:51:53,467 - livekit.agents - INFO - registered worker
+    19:51:53.467 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_DjHZUcXTGbGT", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:55:00,802 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:55:01,108 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:55:02,787 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:55:02,805 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:55:02.805 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:55:02,825 - livekit.agents - INFO - starting worker
+    19:55:02.825 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:55:02,843 - livekit.agents - INFO - HTTP server listening on :64886
+    19:55:02.843 INFO   livekit.agents     HTTP server listening on :64886  
+2026-01-10 19:55:03,602 - livekit.agents - INFO - registered worker
+    19:55:03.602 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_jUatifryJyaW", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:55:24,259 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:55:24,620 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:55:25,430 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:55:25,449 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:55:25,449 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:55:25,451 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:55:25.451 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:55:25,471 - livekit.agents - INFO - starting worker
+    19:55:25.471 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:55:25,479 - livekit.agents - INFO - HTTP server listening on :50361
+    19:55:25.479 INFO   livekit.agents     HTTP server listening on :50361  
+2026-01-10 19:55:26,219 - livekit.agents - INFO - registered worker
+    19:55:26.219 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_tUG5ctDcJXhD", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:59:26,679 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:59:27,023 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:59:28,053 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:59:28,076 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:59:28.076 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:59:28,100 - livekit.agents - INFO - starting worker
+    19:59:28.100 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:59:28,106 - livekit.agents - INFO - HTTP server listening on :61082
+    19:59:28.106 INFO   livekit.agents     HTTP server listening on :61082  
+2026-01-10 19:59:28,876 - livekit.agents - INFO - registered worker
+    19:59:28.876 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_fMLZNFn68Nfr", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:01:44,856 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:01:45,180 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:01:46,245 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:01:46,266 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:01:46.266 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:01:46,283 - livekit.agents - INFO - starting worker
+    20:01:46.283 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:01:46,293 - livekit.agents - INFO - HTTP server listening on :56565
+    20:01:46.293 INFO   livekit.agents     HTTP server listening on :56565  
+2026-01-10 20:01:47,070 - livekit.agents - INFO - registered worker
+    20:01:47.070 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_xt7E6rZbRoa9", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:08:17,488 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:08:17,860 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:08:19,783 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:08:19,806 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:08:19.806 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:08:19,821 - livekit.agents - INFO - starting worker
+    20:08:19.821 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:08:19,829 - livekit.agents - INFO - HTTP server listening on :51790
+    20:08:19.829 INFO   livekit.agents     HTTP server listening on :51790  
+2026-01-10 20:08:20,185 - livekit.agents - INFO - registered worker
+    20:08:20.185 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_j87VexWWHsQ3", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:16:00,182 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:16:00,570 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:16:02,208 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:16:02,231 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:16:02,231 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:16:02,233 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:16:02.233 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:16:02,258 - livekit.agents - INFO - starting worker
+    20:16:02.258 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:16:02,273 - livekit.agents - INFO - HTTP server listening on :59292
+    20:16:02.273 INFO   livekit.agents     HTTP server listening on :59292  
+2026-01-10 20:16:03,045 - livekit.agents - INFO - registered worker
+    20:16:03.045 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_hdi8k2gW6Fj2", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:16:51,581 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:16:51,891 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:16:52,847 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:16:52,868 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:16:52.868 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:16:52,893 - livekit.agents - INFO - starting worker
+    20:16:52.893 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:16:52,902 - livekit.agents - INFO - HTTP server listening on :53334
+    20:16:52.902 INFO   livekit.agents     HTTP server listening on :53334  
+2026-01-10 20:16:53,684 - livekit.agents - INFO - registered worker
+    20:16:53.684 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_mKUK6wfap5oV", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:21:13,484 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:21:13,832 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:21:14,808 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:21:14,830 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:21:14,831 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:21:14,832 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:21:14.832 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:21:14,854 - livekit.agents - INFO - starting worker
+    20:21:14.854 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:21:14,860 - livekit.agents - INFO - HTTP server listening on :58186
+    20:21:14.860 INFO   livekit.agents     HTTP server listening on :58186  
+2026-01-10 20:21:15,661 - livekit.agents - INFO - registered worker
+    20:21:15.661 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_bB8SEAAXFMXV", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:21:36,624 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:21:36,956 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:21:37,959 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:21:37,983 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:21:37,983 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:21:37,985 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:21:37.985 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:21:38,008 - livekit.agents - INFO - starting worker
+    20:21:38.008 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:21:38,018 - livekit.agents - INFO - HTTP server listening on :52421
+    20:21:38.018 INFO   livekit.agents     HTTP server listening on :52421  
+2026-01-10 20:21:38,790 - livekit.agents - INFO - registered worker
+    20:21:38.790 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_QckTpnQVdV6M", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:23:52,466 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:23:52,786 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:23:53,845 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:23:53,862 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:23:53,863 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:23:53.863 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:23:53,885 - livekit.agents - INFO - starting worker
+    20:23:53.885 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:23:53,895 - livekit.agents - INFO - HTTP server listening on :53603
+    20:23:53.895 INFO   livekit.agents     HTTP server listening on :53603  
+2026-01-10 20:23:54,655 - livekit.agents - INFO - registered worker
+    20:23:54.655 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_ANjxv2DfduTw", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:27:04,654 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:27:04,973 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:27:06,069 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:27:06,083 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:27:06,084 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:27:06,085 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:27:06.085 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:27:06,104 - livekit.agents - INFO - starting worker
+    20:27:06.104 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:27:06,109 - livekit.agents - INFO - HTTP server listening on :52370
+    20:27:06.109 INFO   livekit.agents     HTTP server listening on :52370  
+2026-01-10 20:27:06,888 - livekit.agents - INFO - registered worker
+    20:27:06.888 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_XdKNfBLSCuCo", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:29:47,733 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:29:48,073 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:29:49,099 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:29:49,112 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:29:49,112 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:29:49,114 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:29:49.114 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:29:49,133 - livekit.agents - INFO - starting worker
+    20:29:49.133 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:29:49,141 - livekit.agents - INFO - HTTP server listening on :59620
+    20:29:49.141 INFO   livekit.agents     HTTP server listening on :59620  
+2026-01-10 20:29:49,902 - livekit.agents - INFO - registered worker
+    20:29:49.902 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_spd7CFnd9mgH", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:31:47,195 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:31:47,524 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:31:48,597 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:31:48,616 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:31:48,616 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:31:48,617 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:31:48.617 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:31:48,638 - livekit.agents - INFO - starting worker
+    20:31:48.638 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:31:48,652 - livekit.agents - INFO - HTTP server listening on :57635
+    20:31:48.652 INFO   livekit.agents     HTTP server listening on :57635  
+2026-01-10 20:31:49,468 - livekit.agents - INFO - registered worker
+    20:31:49.468 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_vD9DSe4PmGZZ", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:32:39,192 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:32:39,523 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:32:40,424 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:32:40,446 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:32:40,447 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:32:40.446 INFO   livekit            livekit_ffi::server:139:livekit_f…  
+                                           - initializing ffi server v0.12.42  
+    20:32:40.447 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:32:40,473 - livekit.agents - INFO - starting worker
+    20:32:40.473 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:32:40,487 - livekit.agents - INFO - HTTP server listening on :57602
+    20:32:40.487 INFO   livekit.agents     HTTP server listening on :57602  
+2026-01-10 20:32:41,243 - livekit.agents - INFO - registered worker
+    20:32:41.243 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_9FwbdkuWW7rF", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:34:34,495 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:34:34,832 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:34:35,950 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:34:35,968 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:34:35,968 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:34:35,969 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:34:35.968 INFO   livekit            livekit_ffi::cabi:50:livekit_ffi:…  
+                                           - initializing ffi server v0.12.42  
+    20:34:35.969 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:34:35,996 - livekit.agents - INFO - starting worker
+    20:34:35.996 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:34:36,009 - livekit.agents - INFO - HTTP server listening on :53628
+    20:34:36.009 INFO   livekit.agents     HTTP server listening on :53628  
+2026-01-10 20:34:36,774 - livekit.agents - INFO - registered worker
+    20:34:36.774 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_sMPQU5gVb5Ht", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:40:55,011 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:40:55,340 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:40:56,709 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:40:56,727 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:40:56,728 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:40:56,730 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:40:56.730 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:40:56,754 - livekit.agents - INFO - starting worker
+    20:40:56.754 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:40:56,765 - livekit.agents - INFO - HTTP server listening on :61490
+    20:40:56.765 INFO   livekit.agents     HTTP server listening on :61490  
+2026-01-10 20:40:57,522 - livekit.agents - INFO - registered worker
+    20:40:57.522 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_faUkUe2zjfhg", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:43:40,830 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:43:41,205 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:43:42,418 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:43:42,445 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 20:43:42,446 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 20:43:42,447 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:43:42.447 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:43:42,470 - livekit.agents - INFO - starting worker
+    20:43:42.470 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:43:42,482 - livekit.agents - INFO - HTTP server listening on :58936
+    20:43:42.482 INFO   livekit.agents     HTTP server listening on :58936  
+2026-01-10 20:43:43,226 - livekit.agents - INFO - registered worker
+    20:43:43.226 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_pTgKDdr64vfH", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:53:08,390 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:53:09,053 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:53:11,412 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:53:11,437 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:53:11.437 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:53:11,469 - livekit.agents - INFO - starting worker
+    20:53:11.469 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:53:11,481 - livekit.agents - INFO - HTTP server listening on :61274
+    20:53:11.481 INFO   livekit.agents     HTTP server listening on :61274  
+2026-01-10 20:53:12,468 - livekit.agents - INFO - registered worker
+    20:53:12.468 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_CemkSzy9XzWV", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 20:55:54,050 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 20:55:54,813 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 20:55:56,914 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 20:55:56,941 - asyncio - DEBUG - Using proactor: IocpProactor
+    20:55:56.941 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 20:55:56,960 - livekit.agents - INFO - starting worker
+    20:55:56.960 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 20:55:56,966 - livekit.agents - INFO - HTTP server listening on :56922
+    20:55:56.966 INFO   livekit.agents     HTTP server listening on :56922  
+2026-01-10 20:55:58,046 - livekit.agents - INFO - registered worker
+    20:55:58.046 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_PVSdKrfYkRzA", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:00:10,575 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:00:11,278 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:00:13,341 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:00:13,380 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:00:13,384 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:00:13.384 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:00:13,522 - livekit.agents - INFO - starting worker
+    21:00:13.522 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:00:13,542 - livekit.agents - INFO - HTTP server listening on :53538
+    21:00:13.542 INFO   livekit.agents     HTTP server listening on :53538  
+2026-01-10 21:00:14,421 - livekit.agents - INFO - registered worker
+    21:00:14.421 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_MdBpfGuQhhm8", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:01:56,274 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:01:56,834 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:01:58,445 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:01:58,465 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:01:58,467 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:01:58.467 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:01:58,483 - livekit.agents - INFO - starting worker
+    21:01:58.483 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:01:58,487 - livekit.agents - INFO - HTTP server listening on :55722
+    21:01:58.487 INFO   livekit.agents     HTTP server listening on :55722  
+2026-01-10 21:01:59,335 - livekit.agents - INFO - registered worker
+    21:01:59.335 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_Cchji8rs9MFY", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:07:53,175 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:07:53,682 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:07:55,363 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:07:55,385 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:07:55.385 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:07:55,402 - livekit.agents - INFO - starting worker
+    21:07:55.402 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:07:55,409 - livekit.agents - INFO - HTTP server listening on :63720
+    21:07:55.409 INFO   livekit.agents     HTTP server listening on :63720  
+2026-01-10 21:07:56,299 - livekit.agents - INFO - registered worker
+    21:07:56.299 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_tZnBz5fxmjVd", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:09:11,138 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:09:11,719 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:09:13,551 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:09:13,570 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:09:13.570 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:09:13,594 - livekit.agents - INFO - starting worker
+    21:09:13.594 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:09:13,602 - livekit.agents - INFO - HTTP server listening on :54182
+    21:09:13.602 INFO   livekit.agents     HTTP server listening on :54182  
+2026-01-10 21:09:14,463 - livekit.agents - INFO - registered worker
+    21:09:14.463 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_TtK5SHju3BJh", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:10:43,155 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:10:43,740 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:10:45,739 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:10:45,759 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:10:45.759 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:10:45,773 - livekit.agents - INFO - starting worker
+    21:10:45.773 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:10:45,780 - livekit.agents - INFO - HTTP server listening on :55610
+    21:10:45.780 INFO   livekit.agents     HTTP server listening on :55610  
+2026-01-10 21:10:46,610 - livekit.agents - INFO - registered worker
+    21:10:46.610 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_gm8e4NAxMrFQ", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:11:17,625 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:11:18,378 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 21:11:20,118 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:11:20,135 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:11:20.135 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:11:20,156 - livekit.agents - INFO - starting worker
+    21:11:20.156 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:11:20,160 - livekit.agents - INFO - HTTP server listening on :50918
+    21:11:20.160 INFO   livekit.agents     HTTP server listening on :50918  
+2026-01-10 21:11:20,951 - livekit.agents - INFO - registered worker
+    21:11:20.951 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_6sh5N47evoPk", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:25:46,369 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:25:47,215 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:25:49,659 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:25:49,698 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:25:49,698 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 21:25:49,699 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:25:49.699 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:25:49,719 - livekit.agents - INFO - starting worker
+    21:25:49.719 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:25:49,726 - livekit.agents - INFO - HTTP server listening on :63374
+    21:25:49.726 INFO   livekit.agents     HTTP server listening on :63374  
+2026-01-10 21:25:50,260 - livekit.agents - INFO - registered worker
+    21:25:50.260 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_cUzR2raLurMt", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:27:55,942 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:27:56,603 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:27:58,186 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:27:58,204 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:27:58.204 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:27:58,220 - livekit.agents - INFO - starting worker
+    21:27:58.220 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:27:58,226 - livekit.agents - INFO - HTTP server listening on :61426
+    21:27:58.226 INFO   livekit.agents     HTTP server listening on :61426  
+2026-01-10 21:27:59,004 - livekit.agents - INFO - registered worker
+    21:27:59.004 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_rauUDasHVWv8", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:30:16,590 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:30:17,255 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:30:18,997 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:30:19,022 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:30:19,024 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 21:30:19,026 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:30:19.026 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:30:19,080 - livekit.agents - INFO - starting worker
+    21:30:19.080 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:30:19,102 - livekit.agents - INFO - HTTP server listening on :60400
+    21:30:19.102 INFO   livekit.agents     HTTP server listening on :60400  
+2026-01-10 21:30:19,982 - livekit.agents - INFO - registered worker
+    21:30:19.982 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_HT8jsJaNpYjG", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:31:57,412 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:31:57,910 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:31:59,865 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:31:59,914 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:31:59,915 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 21:31:59,922 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:31:59.922 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:32:00,058 - livekit.agents - INFO - starting worker
+    21:32:00.058 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:32:00,096 - livekit.agents - INFO - HTTP server listening on :58269
+    21:32:00.096 INFO   livekit.agents     HTTP server listening on :58269  
+2026-01-10 21:32:00,923 - livekit.agents - INFO - registered worker
+    21:32:00.923 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_zuv4RukdEE3c", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:33:29,818 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:33:30,504 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:33:32,544 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:33:32,562 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:33:32.562 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:33:32,578 - livekit.agents - INFO - starting worker
+    21:33:32.578 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:33:32,583 - livekit.agents - INFO - HTTP server listening on :56861
+    21:33:32.583 INFO   livekit.agents     HTTP server listening on :56861  
+2026-01-10 21:33:33,384 - livekit.agents - INFO - registered worker
+    21:33:33.384 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_Sa4RRS66e5fr", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:36:28,375 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:36:29,021 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:36:30,687 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:36:30,708 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:36:30.708 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:36:30,724 - livekit.agents - INFO - starting worker
+    21:36:30.724 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:36:30,729 - livekit.agents - INFO - HTTP server listening on :50179
+    21:36:30.729 INFO   livekit.agents     HTTP server listening on :50179  
+2026-01-10 21:36:31,502 - livekit.agents - INFO - registered worker
+    21:36:31.502 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_yNQ7GU24Rns8", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:36:50,726 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:36:51,359 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:36:53,075 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:36:53,093 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:36:53.093 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:36:53,112 - livekit.agents - INFO - starting worker
+    21:36:53.112 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:36:53,118 - livekit.agents - INFO - HTTP server listening on :49868
+    21:36:53.118 INFO   livekit.agents     HTTP server listening on :49868  
+2026-01-10 21:36:54,023 - livekit.agents - INFO - registered worker
+    21:36:54.023 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_czps22G5X5Su", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:37:14,408 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:37:15,009 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:37:16,640 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:37:16,675 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 21:37:16,675 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 21:37:16,678 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:37:16.678 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:37:16,714 - livekit.agents - INFO - starting worker
+    21:37:16.714 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:37:16,735 - livekit.agents - INFO - HTTP server listening on :55432
+    21:37:16.735 INFO   livekit.agents     HTTP server listening on :55432  
+2026-01-10 21:37:17,119 - livekit.agents - INFO - registered worker
+    21:37:17.119 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_kVvKjbUbFXex", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:40:10,016 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:40:10,636 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:40:12,516 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:40:12,542 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:40:12.542 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:40:12,561 - livekit.agents - INFO - starting worker
+    21:40:12.561 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:40:12,567 - livekit.agents - INFO - HTTP server listening on :64921
+    21:40:12.567 INFO   livekit.agents     HTTP server listening on :64921  
+2026-01-10 21:40:13,418 - livekit.agents - INFO - registered worker
+    21:40:13.418 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_SYAXXCytSa8M", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:41:52,368 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:41:52,998 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:41:54,608 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:41:54,642 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:41:54.642 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:41:54,666 - livekit.agents - INFO - starting worker
+    21:41:54.666 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:41:54,684 - livekit.agents - INFO - HTTP server listening on :51546
+    21:41:54.684 INFO   livekit.agents     HTTP server listening on :51546  
+2026-01-10 21:41:55,564 - livekit.agents - INFO - registered worker
+    21:41:55.564 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_xzTKuD7WcWoT", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:47:56,755 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:47:57,467 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:47:59,328 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:47:59,350 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:47:59.350 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:47:59,365 - livekit.agents - INFO - starting worker
+    21:47:59.365 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:47:59,370 - livekit.agents - INFO - HTTP server listening on :63232
+    21:47:59.370 INFO   livekit.agents     HTTP server listening on :63232  
+2026-01-10 21:48:00,405 - livekit.agents - INFO - registered worker
+    21:48:00.405 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_FCjNjcktE5Zw", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 21:51:22,926 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 21:51:23,687 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-10 21:51:25,659 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 21:51:25,677 - asyncio - DEBUG - Using proactor: IocpProactor
+    21:51:25.677 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 21:51:25,731 - livekit.agents - INFO - starting worker
+    21:51:25.731 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 21:51:25,751 - livekit.agents - INFO - HTTP server listening on :53659
+    21:51:25.751 INFO   livekit.agents     HTTP server listening on :53659  
+2026-01-10 21:51:26,237 - livekit.agents - INFO - registered worker
+    21:51:26.237 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_FcvU8JmhoeNN", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-11 15:14:00,437 - livekit.agents - WARNING - failed to connect to livekit, retrying in 0s
+Traceback (most recent call last):
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\worker.py", line 1013, in _connection_task
+    await self._run_ws(ws)
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\worker.py", line 1094, in _run_ws
+    await asyncio.gather(*tasks)
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\worker.py", line 1049, in _send_task
+    await ws.send_bytes(msg.SerializeToString())
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\aiohttp\client_ws.py", line 252, in send_bytes
+    await self._writer.send_frame(data, WSMsgType.BINARY, compress=compress)
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\aiohttp\_websocket\writer.py", line 126, in send_frame
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+    15:14:00.437 WARNI… livekit.agents     failed to connect to livekit,       
+                                           retrying in 0s                      
+Traceback (most recent call last):
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\worker.py", line 1013, in _connection_task
+    await self._run_ws(ws)
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\worker.py", line 1094, in _run_ws
+    await asyncio.gather(*tasks)
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\worker.py", line 1049, in _send_task
+    await ws.send_bytes(msg.SerializeToString())
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\aiohttp
+\client_ws.py", line 252, in send_bytes
+    await self._writer.send_frame(data, WSMsgType.BINARY, compress=compress)
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\aiohttp
+\_websocket\writer.py", line 126, in send_frame
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing 
+transport
+2026-01-11 15:14:51,106 - livekit.agents - INFO - registered worker
+    15:14:51.106 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_XPdoHAEDcxf3", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-11 15:18:36,409 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-11 15:18:37,390 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-11 15:18:39,629 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-11 15:18:39,672 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-11 15:18:39,673 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-11 15:18:39,675 - asyncio - DEBUG - Using proactor: IocpProactor
+    15:18:39.675 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-11 15:18:39,751 - livekit.agents - INFO - starting worker
+    15:18:39.751 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-11 15:18:39,769 - livekit.agents - INFO - HTTP server listening on :50375
+    15:18:39.769 INFO   livekit.agents     HTTP server listening on :50375  
+2026-01-11 15:18:40,792 - livekit.agents - INFO - registered worker
+    15:18:40.792 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_GWbraayJgdCd", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-11 15:18:58,262 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-11 15:18:59,071 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-11 15:19:01,792 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-11 15:19:01,830 - asyncio - DEBUG - Using proactor: IocpProactor
+    15:19:01.830 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-11 15:19:01,854 - livekit.agents - INFO - starting worker
+    15:19:01.854 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-11 15:19:01,864 - livekit.agents - INFO - HTTP server listening on :53247
+    15:19:01.864 INFO   livekit.agents     HTTP server listening on :53247  
+2026-01-11 15:19:02,809 - livekit.agents - INFO - registered worker
+    15:19:02.809 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_tJhQv6UDS6Zt", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-11 15:19:20,842 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-11 15:19:21,602 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-11 15:19:24,145 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-11 15:19:24,170 - asyncio - DEBUG - Using proactor: IocpProactor
+    15:19:24.170 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-11 15:19:24,203 - livekit.agents - INFO - starting worker
+    15:19:24.203 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-11 15:19:24,211 - livekit.agents - INFO - HTTP server listening on :61628
+    15:19:24.211 INFO   livekit.agents     HTTP server listening on :61628  
+2026-01-11 15:19:25,039 - livekit.agents - INFO - registered worker
+    15:19:25.039 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_nx8q6pbMVTVF", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-11 15:19:40,916 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-11 15:19:41,707 - __mp_main__ - INFO - Silero VAD loaded
+2026-01-11 15:19:44,178 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-11 15:19:44,219 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-11 15:19:44,220 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-11 15:19:44,222 - asyncio - DEBUG - Using proactor: IocpProactor
+    15:19:44.220 INFO   livekit            livekit_ffi::cabi:50:livekit_ffi:…  
+                                           - initializing ffi server v0.12.42  
+    15:19:44.222 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-11 15:19:44,313 - livekit.agents - INFO - starting worker
+    15:19:44.313 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-11 15:19:44,331 - livekit.agents - INFO - HTTP server listening on :53206
+    15:19:44.331 INFO   livekit.agents     HTTP server listening on :53206  
+2026-01-11 15:19:45,455 - livekit.agents - INFO - registered worker
+    15:19:45.455 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_UsjEGx3hp4ju", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}

@@ -1,0 +1,288 @@
+2026-01-10 19:38:19,997 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:38:20,124 - __main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:38:20,558 - __main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:38:21,109 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:38:21,110 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:38:21,122 - asyncio - DEBUG - Using proactor: IocpProactor
+
+============================================================
+     LANGGRAPH MULTI-AGENT VOICE SYSTEM (LiveKit)
+============================================================
+
+  Production-ready WebRTC voice agent with intelligent routing
+
+  Agents:
+    * Receptionist - Greets and routes your request
+    * HR Agent - Leave, policies, payroll
+    * IT Support - Tickets, VPN, technical issues
+    * Customer Care - General inquiries, feedback
+
+  Features:
+    - WebRTC full-duplex communication
+    - Interruption handling
+    - Multi-platform (web, mobile, phone)
+    - Emotion-based voice differentiation
+    - Conversation history preservation
+
+============================================================
+
+
+Starting in development mode...
+Auto-reload enabled. Press Ctrl+C to stop.
+
+Connecting to: wss://voice-1urwis4j.livekit.cloud
+Agent will auto-join any room when participants connect
+    19:38:21.122 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:38:21,142 - livekit.agents - DEV - Watching E:\Work-2\VoiceAgent\Backend\voice_agent
+    19:38:21.142 DEV    livekit.agents     Watching                            
+                                           E:\Work-2\VoiceAgent\Backend\voic…  
+2026-01-10 19:38:24,170 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:38:24,287 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:38:24,634 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:38:24,648 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:38:24,648 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:38:24,648 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:38:24.648 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:38:24,658 - livekit.agents - INFO - starting worker
+    19:38:24.658 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:38:24,661 - livekit.agents - INFO - HTTP server listening on :50064
+    19:38:24.661 INFO   livekit.agents     HTTP server listening on :50064  
+2026-01-10 19:38:25,454 - livekit.agents - INFO - registered worker
+    19:38:25.454 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_7pDWkEc4FXts", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}
+2026-01-10 19:39:39,356 - livekit.agents - INFO - received job request
+    19:39:39.356 INFO   livekit.agents     received job request  
+                                         {"job_id": "AJ_kYywwTEMDmex", 
+"dispatch_id": "AD_2VBV2ESwqTjF", "room": 
+"voice-session-default-1768054177022", "room_id": "RM_HmoKry2CcdHJ", 
+"agent_name": "multi-agent-voice-assistant", "resuming": false, 
+"enable_recording": false}
+2026-01-10 19:39:39,365 - __mp_main__ - INFO - Received job request for room: voice-session-default-1768054177022
+    19:39:39.365 INFO   __mp_main__        Received job request for room:      
+                                           voice-session-default-17680541770…  
+2026-01-10 19:39:39,412 - livekit.agents - DEBUG - received assignment
+    19:39:39.412 DEBUG  livekit.agents     received assignment  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "room_id": "RM_HmoKry2CcdHJ", "room": 
+"voice-session-default-1768054177022", "job_id": "AJ_kYywwTEMDmex", 
+"dispatch_id": "AD_2VBV2ESwqTjF", "enable_recording": false}
+2026-01-10 19:39:39,417 - livekit.agents - INFO - initializing job runner
+    19:39:39.417 INFO   livekit.agents     initializing job runner  
+                                         {"tid": 24888}
+2026-01-10 19:39:39,421 - livekit.agents - INFO - job runner initialized
+2026-01-10 19:39:39,421 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:39:39.421 INFO   livekit.agents     job runner initialized  
+                                         {"tid": 24888, "elapsed_time": 0.0}
+                 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:39:40,205 - __mp_main__ - INFO - ============================================================
+    19:39:40.205 INFO   __mp_main__        =================================…  
+2026-01-10 19:39:40,210 - __mp_main__ - INFO -   NEW SESSION: voice-session-default-1768054177022
+    19:39:40.210 INFO   __mp_main__          NEW SESSION:                      
+                                           voice-session-default-17680541770…  
+2026-01-10 19:39:40,214 - __mp_main__ - INFO -   LANGGRAPH MULTI-AGENT VOICE SYSTEM (LiveKit)
+    19:39:40.214 INFO   __mp_main__          LANGGRAPH MULTI-AGENT VOICE       
+                                           SYSTEM (LiveKit)                    
+2026-01-10 19:39:40,218 - __mp_main__ - INFO - ============================================================
+    19:39:40.218 INFO   __mp_main__        =================================…  
+2026-01-10 19:39:40,256 - __mp_main__ - INFO - Created new orchestrator for room: voice-session-default-1768054177022
+    19:39:40.256 INFO   __mp_main__        Created new orchestrator for room:  
+                                           voice-session-default-17680541770…  
+2026-01-10 19:39:40,292 - __mp_main__ - INFO - Using Faster Whisper STT (local)
+    19:39:40.292 INFO   __mp_main__        Using Faster Whisper STT (local)  
+2026-01-10 19:39:40,311 - livekit_integration.plugins.faster_whisper_stt - INFO - FasterWhisperSTTPlugin initialized
+    19:39:40.311 INFO   livekit_…isper_stt FasterWhisperSTTPlugin initialized  
+2026-01-10 19:39:40,318 - __mp_main__ - INFO - Using Emotion TTS (ART API with agent emotions)
+    19:39:40.318 INFO   __mp_main__        Using Emotion TTS (ART API with     
+                                           agent emotions)                     
+2026-01-10 19:39:40,335 - livekit_integration.plugins.emotion_tts - INFO - EmotionTTS initialized with API: https://ai.arttechgroup.com:7777/tts
+    19:39:40.335 INFO   livekit_…otion_tts EmotionTTS initialized with API:    
+                                           https://ai.arttechgroup.com:7777/…  
+2026-01-10 19:39:40,364 - livekit_integration.plugins.emotion_tts - INFO - EmotionTTSPlugin initialized
+    19:39:40.364 INFO   livekit_…otion_tts EmotionTTSPlugin initialized  
+2026-01-10 19:39:41,009 - livekit.agents - DEBUG - input stream attached
+    19:39:41.009 DEBUG  livekit.agents     input stream attached  
+                                         {"participant": null, "source": 
+"SOURCE_UNKNOWN", "accepted_sources": ["SOURCE_MICROPHONE"]}
+2026-01-10 19:39:41,031 - livekit.agents - DEBUG - using audio io: `RoomIO` -> `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+    19:39:41.031 DEBUG  livekit.agents     using audio io: `RoomIO` ->         
+                                           `AgentSession` ->                   
+                                           `TranscriptSynchronizer` ->         
+                                           `RoomIO`                            
+2026-01-10 19:39:41,038 - livekit.agents - DEBUG - using transcript io: `AgentSession` -> `TranscriptSynchronizer` -> `RoomIO`
+    19:39:41.038 DEBUG  livekit.agents     using transcript io:                
+                                           `AgentSession` ->                   
+                                           `TranscriptSynchronizer` ->         
+                                           `RoomIO`                            
+2026-01-10 19:39:41,044 - __mp_main__ - INFO - Agent started in room: voice-session-default-1768054177022
+    19:39:41.044 INFO   __mp_main__        Agent started in room:              
+                                           voice-session-default-17680541770…  
+2026-01-10 19:39:41,047 - __mp_main__ - INFO - Available agents:
+    19:39:41.047 INFO   __mp_main__        Available agents:  
+2026-01-10 19:39:41,051 - __mp_main__ - INFO -   - Receptionist (entry point)
+    19:39:41.051 INFO   __mp_main__          - Receptionist (entry point)  
+2026-01-10 19:39:41,055 - __mp_main__ - INFO -   - HR Agent (leave, policies, payroll)
+    19:39:41.055 INFO   __mp_main__          - HR Agent (leave, policies,      
+                                           payroll)                            
+2026-01-10 19:39:41,066 - __mp_main__ - INFO -   - IT Support (tickets, VPN, tech issues)
+    19:39:41.066 INFO   __mp_main__          - IT Support (tickets, VPN, tech  
+                                           issues)                             
+2026-01-10 19:39:41,074 - __mp_main__ - INFO -   - Customer Care (general inquiries)
+    19:39:41.074 INFO   __mp_main__          - Customer Care (general          
+                                           inquiries)                          
+2026-01-10 19:39:41,087 - __mp_main__ - INFO - ------------------------------------------------------------
+    19:39:41.087 INFO   __mp_main__        ---------------------------------…  
+2026-01-10 19:39:43,439 - livekit.agents - DEBUG - start reading stream
+    19:39:43.439 DEBUG  livekit.agents     start reading stream  
+                                         {"participant": "default", "source": 
+"SOURCE_MICROPHONE"}
+[2026-01-10 19:39:59.178] [ctranslate2] [thread 24888] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+2026-01-10 19:39:59,409 - livekit_integration.plugins.faster_whisper_stt - INFO - Faster Whisper STT initialized: model=base, device=cpu
+Loading faster-whisper model 'base' on cpu (this may take a while)...
+    19:39:59.409 INFO   livekit_…isper_stt Faster Whisper STT initialized:     
+                                           model=base, device=cpu              
+2026-01-10 19:39:59,422 - livekit.plugins.silero - WARNING - inference is slower than realtime
+Transcribing C:\Users\ARTLPT~1\AppData\Local\Temp\tmptoupclxg.wav with faster-whisper...
+    19:39:59.422 WARNI… livekit.…ns.silero inference is slower than realtime  
+                                           {"delay": 12.200925600023009}
+2026-01-10 19:39:59,426 - livekit.plugins.silero - WARNING - inference is slower than realtime
+    19:39:59.426 WARNI… livekit.…ns.silero inference is slower than realtime  
+                                           {"delay": 12.206326599996071}
+2026-01-10 19:39:59,683 - faster_whisper - INFO - Processing audio with duration 00:01.092
+2026-01-10 19:39:59,685 - livekit.plugins.silero - WARNING - inference is slower than realtime
+    19:39:59.683 INFO   faster_whisper     Processing audio with duration      
+                                           00:01.092                           
+    19:39:59.685 WARNI… livekit.…ns.silero inference is slower than realtime  
+                                           {"delay": 12.1562329000514}
+2026-01-10 19:39:59,717 - livekit.plugins.silero - WARNING - inference is slower than realtime
+    19:39:59.717 WARNI… livekit.…ns.silero inference is slower than realtime  
+                                           {"delay": 12.150921400067862}
+2026-01-10 19:39:59,726 - faster_whisper - INFO - VAD filter removed 00:00.000 of audio
+    19:39:59.726 INFO   faster_whisper     VAD filter removed 00:00.000 of     
+                                           audio                               
+2026-01-10 19:39:59,737 - faster_whisper - DEBUG - VAD filter kept the following audio segments: [00:00.000 -> 00:01.092]
+    19:39:59.737 DEBUG  faster_whisper     VAD filter kept the following       
+                                           audio segments: [00:00.000 ->       
+                                           00:01.092]                          
+2026-01-10 19:39:59,761 - faster_whisper - DEBUG - Processing segment at 00:00.000
+    19:39:59.761 DEBUG  faster_whisper     Processing segment at 00:00.000  
+2026-01-10 19:40:02,614 - livekit_integration.plugins.faster_whisper_stt - INFO - Transcribed: Hello
+Transcription:  Hello
+Detected language: en (confidence: 1.00)
+    19:40:02.614 INFO   livekit_…isper_stt Transcribed: Hello  
+2026-01-10 19:40:02,631 - livekit.agents - DEBUG - received user transcript
+Transcribing C:\Users\ARTLPT~1\AppData\Local\Temp\tmp6i53u8pa.wav with faster-whisper...
+    19:40:02.631 DEBUG  livekit.agents     received user transcript  
+                                         {"user_transcript": "Hello", 
+"language": "en", "transcript_delay": 2.3085408210754395}
+2026-01-10 19:40:02,637 - livekit.agents - WARNING - skipping user input, speech scheduling is paused
+    19:40:02.637 WARNI… livekit.agents     skipping user input, speech         
+                                           scheduling is paused                
+                                         {"user_input": "Hello"}
+2026-01-10 19:40:02,937 - faster_whisper - INFO - Processing audio with duration 00:01.188
+    19:40:02.937 INFO   faster_whisper     Processing audio with duration      
+                                           00:01.188                           
+2026-01-10 19:40:02,986 - faster_whisper - INFO - VAD filter removed 00:00.000 of audio
+    19:40:02.986 INFO   faster_whisper     VAD filter removed 00:00.000 of     
+                                           audio                               
+2026-01-10 19:40:03,002 - faster_whisper - DEBUG - VAD filter kept the following audio segments: [00:00.000 -> 00:01.188]
+    19:40:03.002 DEBUG  faster_whisper     VAD filter kept the following       
+                                           audio segments: [00:00.000 ->       
+                                           00:01.188]                          
+2026-01-10 19:40:03,030 - faster_whisper - DEBUG - Processing segment at 00:00.000
+    19:40:03.030 DEBUG  faster_whisper     Processing segment at 00:00.000  
+2026-01-10 19:40:06,006 - livekit_integration.plugins.faster_whisper_stt - INFO - Transcribed: Hello
+Transcription:  Hello
+Detected language: en (confidence: 1.00)
+    19:40:06.006 INFO   livekit_…isper_stt Transcribed: Hello  
+2026-01-10 19:40:06,012 - livekit.agents - DEBUG - received user transcript
+    19:40:06.012 DEBUG  livekit.agents     received user transcript  
+                                         {"user_transcript": "Hello", 
+"language": "en"}
+2026-01-10 19:40:06,522 - livekit.agents - WARNING - skipping user input, speech scheduling is paused
+    19:40:06.522 WARNI… livekit.agents     skipping user input, speech         
+                                           scheduling is paused                
+                                         {"user_input": "Hello"}
+2026-01-10 19:41:30,574 - livekit.plugins.silero - WARNING - padding_duration is deprecated and will be removed in 1.5.0, use prefix_padding_duration instead
+2026-01-10 19:41:30,945 - __mp_main__ - INFO - Silero VAD loaded with optimized settings for speech detection
+2026-01-10 19:41:32,362 - __mp_main__ - INFO - OpenAI plugin loaded
+2026-01-10 19:41:32,387 - livekit - INFO - livekit_ffi::server:139:livekit_ffi::server - initializing ffi server v0.12.42
+2026-01-10 19:41:32,388 - livekit - INFO - livekit_ffi::cabi:50:livekit_ffi::cabi - initializing ffi server v0.12.42
+2026-01-10 19:41:32,389 - asyncio - DEBUG - Using proactor: IocpProactor
+    19:41:32.388 INFO   livekit            livekit_ffi::cabi:50:livekit_ffi:…  
+                                           - initializing ffi server v0.12.42  
+    19:41:32.389 DEBUG  asyncio            Using proactor: IocpProactor  
+2026-01-10 19:41:32,423 - livekit.agents - INFO - starting worker
+    19:41:32.423 INFO   livekit.agents     starting worker  
+                                         {"version": "1.3.10", "rtc-version": 
+"1.0.23"}
+2026-01-10 19:41:32,436 - livekit.agents - INFO - HTTP server listening on :61223
+    19:41:32.436 INFO   livekit.agents     HTTP server listening on :61223  
+2026-01-10 19:41:32,434 - livekit.agents - ERROR - Error in _read_ipc_task
+Traceback (most recent call last):
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\asyncio\streams.py", line 767, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\log.py", line 16, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\cli\watcher.py", line 135, in _read_ipc_task
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+    19:41:32.434 ERROR  livekit.agents     Error in _read_ipc_task  
+Traceback (most recent call last):
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\aio\duplex_unix.py", line 35, in recv_bytes
+    len_bytes = await self._reader.readexactly(4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\asyncio\streams.py", line 767, in 
+readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 4 expected 
+bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\log.py", line 16, in async_fn_logs
+    return await fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\cli\watcher.py", line 135, in _read_ipc_task
+    msg = await channel.arecv_message(self._pch, proto.IPC_MESSAGES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\ipc\channel.py", line 47, in arecv_message
+    return _read_message(await dplx.recv_bytes(), messages)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\artlptp216user\AppData\Roaming\Python\Python313\site-packages\livekit
+\agents\utils\aio\duplex_unix.py", line 43, in recv_bytes
+    raise DuplexClosed() from e
+livekit.agents.utils.aio.duplex_unix.DuplexClosed
+2026-01-10 19:41:33,333 - livekit.agents - INFO - registered worker
+    19:41:33.333 INFO   livekit.agents     registered worker  
+                                         {"agent_name": 
+"multi-agent-voice-assistant", "id": "AW_cAbfkWrfPH75", "url": 
+"wss://voice-1urwis4j.livekit.cloud", "region": "India South", "protocol": 16}

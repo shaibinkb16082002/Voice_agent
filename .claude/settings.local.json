@@ -9,7 +9,26 @@
       "Bash(pip install:*)",
       "Bash(timeout:*)",
       "Bash(powershell -Command \"cd ''E:\\\\Work-2\\\\VoiceAgent\\\\Backend\\\\voice_agent''; python api_server.py\")",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(findstr:*)",
+      "Bash(Select-String -Pattern \"livekit\")",
+      "Bash(npm run dev:*)",
+      "Bash(ping:*)",
+      "Bash(cmd /c \"for /f \"\"tokens=5\"\" %a in \\(''netstat -aon ^| findstr :8000 ^| findstr LISTENING''\\) do taskkill /F /PID %a\")",
+      "Bash(netstat:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(wmic process where \"ProcessId=33416 or ProcessId=22732\" get Name,ProcessId,CommandLine)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker ps:*)",
+      "Bash(taskkill:*)",
+      "Bash(tasklist:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:docs.livekit.io)",
+      "WebFetch(domain:deepwiki.com)",
+      "WebFetch(domain:www.linen.dev)"
     ]
   }
 }

@@ -299,6 +299,40 @@ export class VoiceAgentWebSocket {
   }
 }
 
+/**
+ * LiveKit API functions
+ */
+export async function getLiveKitToken(identity = 'user', roomName = 'voice-agent-room') {
+  const response = await fetch(`${API_BASE_URL}/livekit/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identity, room_name: roomName })
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to get LiveKit token');
+  }
+
+  return response.json();
+}
+
+export async function getLiveKitStatus() {
+  return fetchAPI('/livekit/status');
+}
+
+/**
+ * Dispatch agent to a LiveKit room
+ */
+export async function dispatchLiveKitAgent(roomName = 'voice-agent-room') {
+  return fetchAPI('/livekit/dispatch', {
+    method: 'POST',
+    body: JSON.stringify({
+      room_name: roomName,
+      agent_name: 'multi-agent-voice-assistant'
+    }),
+  });
+}
+
 export default {
   getAgents,
   sendMessage,
@@ -312,4 +346,6 @@ export default {
   stopAudio,
   getAudioPlayer,
   VoiceAgentWebSocket,
+  getLiveKitToken,
+  getLiveKitStatus,
 };

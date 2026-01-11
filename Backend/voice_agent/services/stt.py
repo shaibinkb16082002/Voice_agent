@@ -55,26 +55,25 @@ def transcribe_file(filename: str) -> dict:
 
     print(f"Transcribing {filename} with faster-whisper...")
 
-    # EXACT SAME SETTINGS AS ORIGINAL
+    # DISABLE VAD - LiveKit's Silero VAD already handles speech detection
+    # Having double VAD causes audio to be filtered out incorrectly
     segments, info = _whisper_model.transcribe(
         filename,
         language="en",  # Force English for better Indian English accent recognition
         beam_size=5,    # Higher beam size for better accuracy
-        vad_filter=True,  # Voice Activity Detection to filter silence
-        vad_parameters=dict(
-            threshold=0.5,
-            min_speech_duration_ms=250,
-            min_silence_duration_ms=2000,
-            speech_pad_ms=400
-        )
+        vad_filter=False,  # DISABLED - LiveKit VAD handles this
     )
 
-    text = " ".join([s.text for s in segments])
+    # Convert segments to list for debugging
+    segments_list = list(segments)
+    text = " ".join([s.text for s in segments_list])
     detected_lang = info.language if hasattr(info, 'language') else 'en'
     lang_prob = info.language_probability if hasattr(info, 'language_probability') else 1.0
 
-    print(f"Transcription: {text}")
-    print(f"Detected language: {detected_lang} (confidence: {lang_prob:.2f})")
+    print(f"[STT DEBUG] Found {len(segments_list)} segments")
+    print(f"[STT DEBUG] Transcription: '{text}'")
+    print(f"[STT DEBUG] Detected language: {detected_lang} (confidence: {lang_prob:.2f})")
+    print(f"[STT DEBUG] Audio duration: {getattr(info, 'duration', 0):.2f}s")
 
     return {
         "text": text.strip(),

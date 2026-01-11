@@ -2,15 +2,19 @@
 Faster Whisper STT Plugin for LiveKit
 
 Uses local Faster Whisper model for speech-to-text transcription.
-Provides lower latency and no API costs compared to cloud STT.
+Wraps the existing services/stt.py for LiveKit compatibility.
 
 Requirements:
-    pip install faster-whisper
+    pip install faster-whisper livekit-agents
 """
 import asyncio
 import tempfile
 import logging
-from typing import Optional
+import os
+from typing import Optional, Any
+
+import soundfile as sf
+import numpy as np
 
 logger = logging.getLogger(__name__)
 
@@ -24,39 +28,30 @@ except ImportError:
 
 
 class FasterWhisperSTT:
-    """Faster Whisper STT plugin for LiveKit
+    """Faster Whisper STT for LiveKit
 
-    Uses local Faster Whisper model for transcription.
-    Compatible with LiveKit's STT interface.
+    Uses the existing services/stt.py which is already configured and working.
     """
 
     def __init__(
         self,
-        model_size: str = "base",
-        device: str = "auto",
-        compute_type: str = "auto",
-        language: str = "en",
-        beam_size: int = 5,
-        vad_filter: bool = True
+        model_size: str = None,
+        device: str = None,
+        language: str = "en"
     ):
         """Initialize Faster Whisper STT
 
         Args:
-            model_size: Model size (tiny, base, small, medium, large-v2, large-v3)
-            device: Device to use (auto, cpu, cuda)
-            compute_type: Compute type (auto, int8, float16, float32)
-            language: Language code (en, es, fr, etc.)
-            beam_size: Beam size for decoding
-            vad_filter: Enable VAD filter
+            model_size: Model size (uses WHISPER_MODEL env var if None)
+            device: Device to use (uses WHISPER_DEVICE env var if None)
+            language: Language code
         """
-        self.model_size = model_size
-        self.device = device
-        self.compute_type = compute_type
-        self.language = language
-        self.beam_size = beam_size
-        self.vad_filter = vad_filter
+        from dotenv import load_dotenv
+        load_dotenv()
 
-        self._model = None
+        self.model_size = model_size or os.getenv("WHISPER_MODEL", "base")
+        self.device = device or os.getenv("WHISPER_DEVICE", "cpu")
+        self.language = language
         self._initialized = False
 
     def _ensure_initialized(self):
@@ -64,42 +59,11 @@ class FasterWhisperSTT:
         if self._initialized:
             return
 
-        try:
-            from faster_whisper import WhisperModel
-
-            # Determine device
-            if self.device == "auto":
-                import torch
-                device = "cuda" if torch.cuda.is_available() else "cpu"
-            else:
-                device = self.device
-
-            # Determine compute type
-            if self.compute_type == "auto":
-                compute_type = "float16" if device == "cuda" else "int8"
-            else:
-                compute_type = self.compute_type
-
-            logger.info(f"Loading Faster Whisper model: {self.model_size}")
-            logger.info(f"Device: {device}, Compute type: {compute_type}")
-
-            self._model = WhisperModel(
-                self.model_size,
-                device=device,
-                compute_type=compute_type
-            )
-
-            self._initialized = True
-            logger.info("Faster Whisper model loaded successfully")
-
-        except ImportError:
-            raise ImportError(
-                "faster-whisper not installed. "
-                "Run: pip install faster-whisper"
-            )
-        except Exception as e:
-            logger.error(f"Failed to load Faster Whisper: {e}")
-            raise
+        # Use existing stt service
+        from services import stt as stt_service
+        stt_service.load_model(self.model_size, self.device)
+        self._initialized = True
+        logger.info(f"Faster Whisper STT initialized: model={self.model_size}, device={self.device}")
 
     async def recognize(self, audio_data, sample_rate: int = 16000) -> str:
         """Transcribe audio data
@@ -114,16 +78,17 @@ class FasterWhisperSTT:
         self._ensure_initialized()
 
         try:
-            import numpy as np
-            import soundfile as sf
-
             # Convert to numpy if needed
             if isinstance(audio_data, bytes):
                 audio_array = np.frombuffer(audio_data, dtype=np.float32)
             else:
-                audio_array = audio_data
+                audio_array = np.array(audio_data, dtype=np.float32)
 
-            # Save to temp file (Faster Whisper requires file input)
+            # Ensure audio is 1D
+            if audio_array.ndim > 1:
+                audio_array = audio_array.flatten()
+
+            # Save to temp file
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
                 sf.write(tmp.name, audio_array, sample_rate)
                 audio_file = tmp.name
@@ -137,8 +102,10 @@ class FasterWhisperSTT:
             )
 
             # Clean up temp file
-            import os
-            os.unlink(audio_file)
+            try:
+                os.unlink(audio_file)
+            except:
+                pass
 
             return result
 
@@ -147,72 +114,92 @@ class FasterWhisperSTT:
             return ""
 
     def _transcribe_file(self, audio_file: str) -> str:
-        """Synchronous transcription (called in executor)"""
-        segments, info = self._model.transcribe(
-            audio_file,
-            language=self.language,
-            beam_size=self.beam_size,
-            vad_filter=self.vad_filter
-        )
-
-        # Combine segments
-        text = " ".join([segment.text for segment in segments])
-        return text.strip()
+        """Synchronous transcription using services/stt.py"""
+        from services import stt as stt_service
+        result = stt_service.transcribe_file(audio_file)
+        return result.get("text", "").strip()
 
 
-# LiveKit STT interface implementation (if available)
+# LiveKit STT interface implementation - simplified version
 if LIVEKIT_AVAILABLE:
     class FasterWhisperSTTPlugin(stt.STT):
-        """LiveKit-compatible Faster Whisper STT plugin"""
+        """LiveKit-compatible Faster Whisper STT plugin
+
+        Simplified implementation that works with LiveKit agents 1.3.x
+        """
 
         def __init__(self, **kwargs):
+            super().__init__(
+                capabilities=stt.STTCapabilities(
+                    streaming=False,
+                    interim_results=False
+                )
+            )
             self._stt = FasterWhisperSTT(**kwargs)
+            logger.info("FasterWhisperSTTPlugin initialized")
 
-        async def recognize(
+        async def _recognize_impl(
             self,
-            buffer: stt.SpeechData,
+            buffer: Any,  # Use Any to avoid AudioBuffer import issues
             *,
-            language: Optional[str] = None
+            language: Optional[str] = None,
+            conn_options: Any = None  # LiveKit 1.3.x passes this, ignore it
         ) -> stt.SpeechEvent:
-            """Recognize speech from audio buffer
+            """Recognize speech from audio buffer"""
+            try:
+                # Extract audio data from buffer
+                if hasattr(buffer, 'data'):
+                    audio_data = buffer.data
+                elif hasattr(buffer, 'frame'):
+                    audio_data = buffer.frame.data if hasattr(buffer.frame, 'data') else buffer.frame
+                else:
+                    audio_data = buffer
 
-            Args:
-                buffer: Audio data buffer
-                language: Optional language override
+                # Get sample rate
+                if hasattr(buffer, 'sample_rate'):
+                    sample_rate = buffer.sample_rate
+                elif hasattr(buffer, 'frame') and hasattr(buffer.frame, 'sample_rate'):
+                    sample_rate = buffer.frame.sample_rate
+                else:
+                    sample_rate = 16000
 
-            Returns:
-                SpeechEvent with transcription
-            """
-            # Transcribe
-            text = await self._stt.recognize(
-                buffer.data,
-                sample_rate=buffer.sample_rate
-            )
+                # Transcribe
+                text = await self._stt.recognize(audio_data, sample_rate)
+                logger.info(f"Transcribed: {text}")
 
-            # Return event
-            return stt.SpeechEvent(
-                type=stt.SpeechEventType.FINAL_TRANSCRIPT,
-                alternatives=[
-                    stt.SpeechData(
-                        text=text,
-                        language=language or self._stt.language,
-                        confidence=1.0
-                    )
-                ]
-            )
+                # Return event
+                return stt.SpeechEvent(
+                    type=stt.SpeechEventType.FINAL_TRANSCRIPT,
+                    alternatives=[
+                        stt.SpeechData(
+                            text=text,
+                            language=language or self._stt.language
+                        )
+                    ]
+                )
+            except Exception as e:
+                logger.error(f"STT recognition error: {e}")
+                # Return empty transcription on error
+                return stt.SpeechEvent(
+                    type=stt.SpeechEventType.FINAL_TRANSCRIPT,
+                    alternatives=[
+                        stt.SpeechData(
+                            text="",
+                            language=language or "en"
+                        )
+                    ]
+                )
 
 
-# Convenience function
-def create_faster_whisper_stt(**kwargs):
+def create_faster_whisper_stt(**kwargs) -> 'FasterWhisperSTTPlugin':
     """Create Faster Whisper STT instance
 
     Args:
         **kwargs: Arguments passed to FasterWhisperSTT
 
     Returns:
-        FasterWhisperSTT or FasterWhisperSTTPlugin instance
+        FasterWhisperSTTPlugin instance
     """
-    if LIVEKIT_AVAILABLE:
-        return FasterWhisperSTTPlugin(**kwargs)
-    else:
-        return FasterWhisperSTT(**kwargs)
+    if not LIVEKIT_AVAILABLE:
+        raise ImportError("livekit-agents not installed")
+    return FasterWhisperSTTPlugin(**kwargs)

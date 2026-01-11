@@ -1,14 +1,17 @@
 /**
  * Voice Agent - Single Page Layout with Sidebar
+ * Now using LiveKit only (WebSocket mode commented out)
  */
 import { useState, useCallback, useRef, useEffect } from 'react';
 import {
   Settings, Mic, MicOff, Send,
-  User, Headphones, Monitor, MessageSquare, ChevronLeft, ChevronRight
+  User, Headphones, Monitor, MessageSquare, ChevronLeft, ChevronRight,
+  Radio, Wifi
 } from 'lucide-react';
 import { useVoiceAgent } from './hooks/useVoiceAgent';
 import { useVoiceRecorder } from './hooks/useVoiceRecorder';
-import { setAgent } from './services/api';
+import { useVoiceLiveKit } from './hooks/useVoiceLiveKit';
+import { setAgent, getLiveKitStatus } from './services/api';
 import './App.css';
 
 // Agent definitions - only the 4 correct agents
@@ -20,7 +23,7 @@ const AGENTS = [
 ];
 
 // Sidebar Component
-function Sidebar({ selectedAgent, onSelectAgent, isCollapsed, onToggleCollapse }) {
+function Sidebar({ selectedAgent, onSelectAgent, isCollapsed, onToggleCollapse, voiceMode, onVoiceModeChange, isLiveKitAvailable }) {
   return (
     <div className={`
       h-full bg-[#0d0d14] border-r border-[#1a1a2a] flex flex-col transition-all duration-300
@@ -80,8 +83,54 @@ function Sidebar({ selectedAgent, onSelectAgent, isCollapsed, onToggleCollapse }
         })}
       </div>
 
-      {/* Footer */}
-      <div className="p-4 border-t border-[#1a1a2a]">
+      {/* Footer - Voice Mode Toggle & Settings */}
+      <div className="p-4 border-t border-[#1a1a2a] space-y-2">
+        {/* Voice Mode Toggle */}
+        <div className={`
+          flex items-center gap-2 p-2 rounded-xl bg-[#1a1a24] border border-[#2a2a3a]
+          ${isCollapsed ? 'justify-center' : ''}
+        `}>
+          <button
+            onClick={() => onVoiceModeChange('websocket')}
+            className={`
+              flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+              ${voiceMode === 'websocket'
+                ? 'bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white'
+                : 'text-gray-400 hover:text-white hover:bg-[#22222e]'
+              }
+              ${isCollapsed ? 'p-2' : ''}
+            `}
+            title="WebSocket Mode"
+          >
+            <Wifi size={14} />
+            {!isCollapsed && <span>WS</span>}
+          </button>
+          <button
+            onClick={() => isLiveKitAvailable && onVoiceModeChange('livekit')}
+            disabled={!isLiveKitAvailable}
+            className={`
+              flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+              ${voiceMode === 'livekit'
+                ? 'bg-gradient-to-r from-cyan-500 to-teal-500 text-white'
+                : isLiveKitAvailable
+                  ? 'text-gray-400 hover:text-white hover:bg-[#22222e]'
+                  : 'text-gray-600 cursor-not-allowed'
+              }
+              ${isCollapsed ? 'p-2' : ''}
+            `}
+            title={isLiveKitAvailable ? "LiveKit Mode (WebRTC)" : "LiveKit not configured"}
+          >
+            <Radio size={14} />
+            {!isCollapsed && <span>LK</span>}
+          </button>
+        </div>
+
+        {!isCollapsed && (
+          <p className="text-[10px] text-center text-gray-500">
+            {voiceMode === 'livekit' ? 'LiveKit WebRTC' : 'WebSocket + VAD'}
+          </p>
+        )}
+
         <button className={`
           w-full flex items-center justify-center gap-2 p-3 rounded-xl
           bg-[#1a1a24] border border-[#2a2a3a] text-gray-400 hover:text-white hover:bg-[#22222e] transition-colors
@@ -341,17 +390,46 @@ function MainContent({
 function App() {
   const [selectedAgent, setSelectedAgent] = useState('receptionist');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [voiceMode, setVoiceMode] = useState('websocket');
+  const [isLiveKitAvailable, setIsLiveKitAvailable] = useState(false);
 
+  // Check LiveKit availability
+  useEffect(() => {
+    getLiveKitStatus()
+      .then(status => {
+        console.log('[App] LiveKit status:', status);
+        setIsLiveKitAvailable(status.configured);
+      })
+      .catch(err => {
+        console.warn('[App] LiveKit status check failed:', err);
+        setIsLiveKitAvailable(false);
+      });
+  }, []);
+
+  // WebSocket voice agent hook
+  const wsVoice = useVoiceAgent('default');
+
+  // LiveKit voice agent hook
+  const lkVoice = useVoiceLiveKit('default');
+
+  // Use appropriate voice system based on mode
   const {
     isConnected,
-    isLoading,
+    isConnecting,
+    isListening: lkIsListening,
     isSpeaking,
+    isAgentSpeaking,
     currentAgent,
     messages,
-    send,
     reset,
-    stopSpeaking
-  } = useVoiceAgent('default');
+    connect,
+    disconnect,
+    toggleListening: lkToggleListening,
+  } = voiceMode === 'livekit' ? lkVoice : wsVoice;
+
+  // WebSocket send and stopSpeaking
+  const send = wsVoice.send;
+  const stopSpeaking = wsVoice.stopSpeaking || (() => {});
 
   // Sync sidebar selection with backend's current agent when routing happens
   useEffect(() => {
@@ -362,41 +440,64 @@ function App() {
     }
   }, [currentAgent?.id, selectedAgent]);
 
+  // Handle transcript from voice recorder
   const handleTranscript = useCallback((transcript) => {
     if (transcript.trim()) {
       send(transcript);
     }
   }, [send]);
 
-  const {
-    isListening,
-    isRecording,
-    interimTranscript,
-    toggleListening
-  } = useVoiceRecorder(handleTranscript);
+  // Voice recorder for WebSocket mode
+  const voiceRecorder = useVoiceRecorder(handleTranscript);
 
-  // Handle agent selection - set agent on backend and send greeting
+  // Mode-based listening state
+  const isListening = voiceMode === 'livekit' ? lkIsListening : voiceRecorder.isListening;
+  const interimTranscript = voiceMode === 'livekit' ? '' : voiceRecorder.interimTranscript;
+
+  // Mode-based toggle
+  const toggleListening = useCallback(() => {
+    if (voiceMode === 'livekit') {
+      lkToggleListening();
+    } else {
+      voiceRecorder.toggleListening();
+    }
+  }, [voiceMode, lkToggleListening, voiceRecorder]);
+
+  // Handle voice mode change
+  const handleVoiceModeChange = useCallback((mode) => {
+    if (mode === voiceMode) return;
+    console.log('[App] Switching voice mode to:', mode);
+    if (voiceMode === 'livekit' && lkVoice.isConnected) {
+      lkVoice.disconnect();
+    } else if (voiceMode === 'websocket' && voiceRecorder.isListening) {
+      voiceRecorder.toggleListening();
+    }
+    setVoiceMode(mode);
+  }, [voiceMode, lkVoice, voiceRecorder]);
+
+  // Handle agent selection
   const handleAgentSelect = async (agentId) => {
     if (agentId !== selectedAgent) {
-      stopSpeaking(); // Stop any playing audio
       setSelectedAgent(agentId);
       reset(); // Reset conversation when switching agents
 
       try {
-        // Set the agent on the backend first
+        // Set the agent on the backend
         await setAgent('default', agentId);
         console.log('[Agent] Switched to:', agentId);
 
-        // Send a greeting message after agent is set
-        setTimeout(() => {
-          const agentMessages = {
-            'hr': 'Hello, I need help with HR matters',
-            'it_support': 'Hello, I need IT support',
-            'receptionist': 'Hello',
-            'customer_care': 'Hello, I have some feedback'
-          };
-          send(agentMessages[agentId] || 'Hello');
-        }, 200);
+        // Send greeting message in WebSocket mode
+        if (voiceMode === 'websocket') {
+          setTimeout(() => {
+            const agentMessages = {
+              'hr': 'Hello, I need help with HR matters',
+              'it_support': 'Hello, I need IT support',
+              'receptionist': 'Hello',
+              'customer_care': 'Hello, I have some feedback'
+            };
+            send(agentMessages[agentId] || 'Hello');
+          }, 200);
+        }
       } catch (err) {
         console.error('[Agent] Failed to switch agent:', err);
       }
@@ -411,19 +512,40 @@ function App() {
         onSelectAgent={handleAgentSelect}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        voiceMode={voiceMode}
+        onVoiceModeChange={handleVoiceModeChange}
+        isLiveKitAvailable={isLiveKitAvailable}
       />
 
       {/* Main Content */}
       <MainContent
         messages={messages}
         isListening={isListening}
-        isSpeaking={isSpeaking}
-        isLoading={isLoading}
+        isSpeaking={isSpeaking || isAgentSpeaking}
+        isLoading={isConnecting}
         selectedAgent={selectedAgent}
         interimTranscript={interimTranscript}
         onToggleListening={toggleListening}
         onSend={send}
       />
+
+      {/* Connection Indicator */}
+      {voiceMode === 'livekit' && (
+        <div className={`
+          fixed bottom-4 right-4 px-3 py-1.5 rounded-full text-xs font-medium
+          ${isConnected
+            ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'
+            : isConnecting
+              ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
+              : 'bg-gray-500/20 text-gray-400 border border-gray-500/30'
+          }
+        `}>
+          <span className={`inline-block w-2 h-2 rounded-full mr-2 ${
+            isConnected ? 'bg-cyan-400' : isConnecting ? 'bg-yellow-400 animate-pulse' : 'bg-gray-400'
+          }`}></span>
+          {isConnected ? 'LiveKit Connected' : isConnecting ? 'Connecting...' : 'Click mic to connect'}
+        </div>
+      )}
     </div>
   );
 }

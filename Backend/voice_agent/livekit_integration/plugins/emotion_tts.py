@@ -1,25 +1,30 @@
 """
 Emotion-Aware TTS Plugin for LiveKit
 
-Uses Chatterbox API or fallback TTS with emotion support.
-Integrates with LangGraph to get emotion from agent responses.
+Uses the ART TTS API (Chatterbox-based) with emotion support.
+Wraps the existing TTS infrastructure for LiveKit compatibility.
 
 Features:
 - Emotion-based voice modulation
-- Agent-specific voice characteristics
-- Fallback chain (Chatterbox -> pyttsx3 -> espeak)
+- Uses CUSTOM_TTS_API_URL from .env
+- Fallback to local TTS options
 """
 import asyncio
 import tempfile
 import logging
+import os
 import re
-from typing import Optional, AsyncIterator
+import io
+from typing import Optional, AsyncIterator, Any
+
+import numpy as np
 
 logger = logging.getLogger(__name__)
 
 # Check if LiveKit agents is available
 try:
     from livekit.agents import tts
+    from livekit.agents.tts import SynthesizedAudio, ChunkedStream
     LIVEKIT_AVAILABLE = True
 except ImportError:
     LIVEKIT_AVAILABLE = False
@@ -27,49 +32,43 @@ except ImportError:
 
 
 class EmotionTTS:
-    """Emotion-aware TTS for multi-agent voice system
+    """Emotion-aware TTS using ART TTS API
 
+    Uses the custom Chatterbox-based TTS API configured in .env.
     Supports emotion tags from LangGraph agents:
     - [HAPPY], [FRIENDLY], [EXCITED]
     - [PROFESSIONAL], [CALM], [NEUTRAL]
-    - [SAD], [ANGRY]
     """
-
-    # Emotion to voice parameters mapping
-    EMOTION_PARAMS = {
-        "happy": {"rate": 1.1, "pitch": 1.1, "volume": 1.0},
-        "friendly": {"rate": 1.0, "pitch": 1.05, "volume": 1.0},
-        "excited": {"rate": 1.15, "pitch": 1.15, "volume": 1.1},
-        "professional": {"rate": 0.95, "pitch": 1.0, "volume": 1.0},
-        "calm": {"rate": 0.9, "pitch": 0.95, "volume": 0.9},
-        "neutral": {"rate": 1.0, "pitch": 1.0, "volume": 1.0},
-        "sad": {"rate": 0.85, "pitch": 0.9, "volume": 0.8},
-        "angry": {"rate": 1.1, "pitch": 1.1, "volume": 1.2},
-    }
 
     def __init__(
         self,
         llm_adapter=None,
-        chatterbox_url: Optional[str] = None,
+        api_url: Optional[str] = None,
         default_emotion: str = "friendly"
     ):
         """Initialize Emotion TTS
 
         Args:
-            llm_adapter: LangGraphLLMAdapter to get emotion from
-            chatterbox_url: Chatterbox API URL (uses env var if None)
+            llm_adapter: LangGraphLLM to get emotion from
+            api_url: TTS API URL (uses CUSTOM_TTS_API_URL env var if None)
             default_emotion: Default emotion if none specified
         """
+        from dotenv import load_dotenv
+        load_dotenv()
+
         self.llm_adapter = llm_adapter
         self.default_emotion = default_emotion
 
-        import os
-        self.chatterbox_url = chatterbox_url or os.getenv(
-            "CHATTERBOX_API_URL",
-            "http://localhost:8003"
+        # Use ART TTS API from .env
+        self.api_url = api_url or os.getenv(
+            "CUSTOM_TTS_API_URL",
+            "https://ai.arttechgroup.com:7777/tts/"
         )
 
-        self._chatterbox_available = None
+        # Remove trailing slash if present for consistency
+        self.api_url = self.api_url.rstrip('/')
+
+        logger.info(f"EmotionTTS initialized with API: {self.api_url}")
 
     async def synthesize(self, text: str, emotion: Optional[str] = None) -> bytes:
         """Synthesize speech from text
@@ -83,7 +82,7 @@ class EmotionTTS:
         """
         # Get emotion from adapter if not specified
         if emotion is None:
-            if self.llm_adapter:
+            if self.llm_adapter and hasattr(self.llm_adapter, 'get_last_emotion'):
                 emotion = self.llm_adapter.get_last_emotion()
             else:
                 emotion = self.default_emotion
@@ -96,13 +95,13 @@ class EmotionTTS:
 
         logger.info(f"TTS: emotion={emotion}, text={clean_text[:50]}...")
 
-        # Try Chatterbox first
+        # Try ART TTS API first
         try:
-            audio = await self._synthesize_chatterbox(clean_text, emotion)
+            audio = await self._synthesize_art_api(clean_text, emotion)
             if audio:
                 return audio
         except Exception as e:
-            logger.warning(f"Chatterbox TTS failed: {e}")
+            logger.warning(f"ART TTS API failed: {e}")
 
         # Fall back to local TTS
         try:
@@ -112,30 +111,45 @@ class EmotionTTS:
             logger.error(f"Local TTS failed: {e}")
             return b""
 
-    async def _synthesize_chatterbox(self, text: str, emotion: str) -> Optional[bytes]:
-        """Synthesize using Chatterbox API"""
+    async def _synthesize_art_api(self, text: str, emotion: str) -> Optional[bytes]:
+        """Synthesize using ART TTS API (Chatterbox-based)"""
         import aiohttp
+        import ssl
 
-        url = f"{self.chatterbox_url}/tts"
-        payload = {
-            "text": text,
-            "emotion": emotion
-        }
+        # Create SSL context that doesn't verify (for self-signed certs)
+        ssl_context = ssl.create_default_context()
+        ssl_context.check_hostname = False
+        ssl_context.verify_mode = ssl.CERT_NONE
+
+        # Use synthesize-emotion endpoint
+        url = f"{self.api_url}/synthesize-emotion"
+
+        # Form data (not JSON for this endpoint)
+        form_data = aiohttp.FormData()
+        form_data.add_field('text', text)
+        form_data.add_field('emotion', emotion.lower())
 
         try:
-            async with aiohttp.ClientSession() as session:
-                async with session.post(url, json=payload, timeout=30) as response:
+            connector = aiohttp.TCPConnector(ssl=ssl_context)
+            async with aiohttp.ClientSession(connector=connector) as session:
+                async with session.post(url, data=form_data, timeout=aiohttp.ClientTimeout(total=30)) as response:
                     if response.status == 200:
-                        return await response.read()
+                        audio_data = await response.read()
+                        logger.info(f"TTS API returned {len(audio_data)} bytes")
+                        return audio_data
                     else:
-                        logger.warning(f"Chatterbox returned {response.status}")
+                        error_text = await response.text()
+                        logger.warning(f"TTS API returned {response.status}: {error_text}")
                         return None
+        except asyncio.TimeoutError:
+            logger.warning("TTS API timeout")
+            return None
         except Exception as e:
-            logger.warning(f"Chatterbox connection error: {e}")
+            logger.warning(f"TTS API connection error: {e}")
             return None
 
     async def _synthesize_local(self, text: str, emotion: str) -> bytes:
-        """Synthesize using local TTS (pyttsx3 or espeak)"""
+        """Synthesize using local TTS (pyttsx3)"""
         loop = asyncio.get_event_loop()
         return await loop.run_in_executor(
             None,
@@ -146,22 +160,27 @@ class EmotionTTS:
 
     def _synthesize_local_sync(self, text: str, emotion: str) -> bytes:
         """Synchronous local TTS"""
-        params = self.EMOTION_PARAMS.get(emotion, self.EMOTION_PARAMS["neutral"])
-
         try:
-            # Try pyttsx3
             import pyttsx3
             import soundfile as sf
-            import numpy as np
 
             engine = pyttsx3.init()
 
-            # Apply emotion parameters
-            rate = engine.getProperty('rate')
-            engine.setProperty('rate', int(rate * params["rate"]))
+            # Try to use female voice
+            voices = engine.getProperty('voices')
+            for voice in voices:
+                if 'female' in voice.name.lower() or 'zira' in voice.name.lower():
+                    engine.setProperty('voice', voice.id)
+                    break
 
-            volume = engine.getProperty('volume')
-            engine.setProperty('volume', volume * params["volume"])
+            # Set rate based on emotion
+            base_rate = 180
+            if emotion in ('excited', 'happy'):
+                engine.setProperty('rate', int(base_rate * 1.1))
+            elif emotion in ('calm', 'professional'):
+                engine.setProperty('rate', int(base_rate * 0.9))
+            else:
+                engine.setProperty('rate', base_rate)
 
             # Save to temp file
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
@@ -173,43 +192,39 @@ class EmotionTTS:
                     audio_data = f.read()
 
                 # Clean up
-                import os
-                os.unlink(tmp.name)
+                try:
+                    os.unlink(tmp.name)
+                except:
+                    pass
 
                 return audio_data
 
-        except ImportError:
-            logger.warning("pyttsx3 not available, trying espeak")
+        except Exception as e:
+            logger.error(f"pyttsx3 TTS failed: {e}")
+            # Return empty WAV as fallback
+            return self._create_empty_wav()
 
-        try:
-            # Fall back to espeak
-            import subprocess
+    def _create_empty_wav(self) -> bytes:
+        """Create an empty WAV file"""
+        import struct
 
-            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-                # Build espeak command with emotion parameters
-                speed = int(175 * params["rate"])
-                pitch = int(50 * params["pitch"])
+        # WAV header for empty audio (44 bytes header + 0 data)
+        sample_rate = 16000
+        channels = 1
+        bits_per_sample = 16
 
-                subprocess.run([
-                    "espeak",
-                    "-w", tmp.name,
-                    "-s", str(speed),
-                    "-p", str(pitch),
-                    text
-                ], check=True, capture_output=True)
-
-                # Read audio data
-                with open(tmp.name, 'rb') as f:
-                    audio_data = f.read()
-
-                import os
-                os.unlink(tmp.name)
-
-                return audio_data
-
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            logger.error("No local TTS available (pyttsx3 or espeak)")
-            raise RuntimeError("No TTS backend available")
+        header = struct.pack(
+            '<4sI4s4sIHHIIHH4sI',
+            b'RIFF', 36, b'WAVE', b'fmt ', 16,
+            1,  # PCM format
+            channels,
+            sample_rate,
+            sample_rate * channels * bits_per_sample // 8,
+            channels * bits_per_sample // 8,
+            bits_per_sample,
+            b'data', 0
+        )
+        return header
 
     def _remove_emotion_tags(self, text: str) -> str:
         """Remove emotion tags from text"""
@@ -218,52 +233,102 @@ class EmotionTTS:
         return clean
 
 
-# LiveKit TTS interface implementation (if available)
+# LiveKit TTS interface implementation
 if LIVEKIT_AVAILABLE:
+    class EmotionTTSChunkedStream(ChunkedStream):
+        """Chunked stream for emotion TTS"""
+
+        def __init__(self, tts_instance: 'EmotionTTSPlugin', text: str, conn_options: Any = None):
+            super().__init__(tts=tts_instance, input_text=text, conn_options=conn_options)
+            self._tts = tts_instance
+            self._text = text
+
+        async def _run(self, output_emitter):
+            """Generate audio and push to output emitter
+
+            Args:
+                output_emitter: AudioEmitter from LiveKit framework
+
+            This method generates audio and pushes it using the AudioEmitter API.
+            Following the same pattern as OpenAI TTS plugin.
+            """
+            import soundfile as sf
+
+            # Get audio from TTS
+            audio_data = await self._tts._tts.synthesize(self._text)
+
+            if not audio_data or len(audio_data) <= 44:
+                logger.warning("No audio data generated by TTS")
+                return
+
+            try:
+                # Parse WAV audio (keep in original int16 format for better quality)
+                audio_array, sample_rate = sf.read(io.BytesIO(audio_data), dtype='int16')
+
+                # Ensure mono
+                if audio_array.ndim > 1:
+                    audio_array = audio_array.mean(axis=1).astype(np.int16)
+
+                # Initialize the emitter with proper parameters
+                import uuid
+                output_emitter.initialize(
+                    request_id=str(uuid.uuid4()),
+                    sample_rate=sample_rate,
+                    num_channels=1,
+                    mime_type="audio/pcm"
+                )
+
+                # Push audio bytes to emitter (as int16 PCM)
+                audio_bytes = audio_array.tobytes()
+                output_emitter.push(audio_bytes)
+
+                # Flush to signal all data has been pushed (critical!)
+                output_emitter.flush()
+
+                logger.info(f"TTS audio complete: {len(audio_array)} samples @ {sample_rate}Hz (int16 PCM)")
+
+            except Exception as e:
+                logger.error(f"Error processing audio: {e}")
+                import traceback
+                logger.error(f"Traceback: {traceback.format_exc()}")
+
+
     class EmotionTTSPlugin(tts.TTS):
         """LiveKit-compatible Emotion TTS plugin"""
 
         def __init__(self, **kwargs):
+            super().__init__(
+                capabilities=tts.TTSCapabilities(
+                    streaming=False
+                ),
+                sample_rate=24000,  # Standard TTS sample rate
+                num_channels=1      # Mono audio
+            )
             self._tts = EmotionTTS(**kwargs)
+            logger.info("EmotionTTSPlugin initialized")
 
-        async def synthesize(self, text: str) -> tts.ChunkedStream:
+        def synthesize(self, text: str, *, conn_options: Any = None) -> ChunkedStream:
             """Synthesize text to speech
 
             Args:
                 text: Text to synthesize
+                conn_options: Connection options (for LiveKit 1.3.x compatibility)
 
-            Yields:
-                SynthesizedAudio chunks
+            Returns:
+                ChunkedStream with audio data
             """
-            # Get audio
-            audio_data = await self._tts.synthesize(text)
-
-            if audio_data:
-                # Parse WAV and yield audio
-                import soundfile as sf
-                import io
-
-                try:
-                    data, sample_rate = sf.read(io.BytesIO(audio_data))
-                    yield tts.SynthesizedAudio(
-                        data=data,
-                        sample_rate=sample_rate
-                    )
-                except Exception as e:
-                    logger.error(f"Error parsing audio: {e}")
+            return EmotionTTSChunkedStream(self, text, conn_options)
 
 
-# Convenience function
-def create_emotion_tts(**kwargs):
+def create_emotion_tts(**kwargs) -> 'EmotionTTSPlugin':
     """Create Emotion TTS instance
 
     Args:
         **kwargs: Arguments passed to EmotionTTS
 
     Returns:
-        EmotionTTS or EmotionTTSPlugin instance
+        EmotionTTSPlugin instance
     """
-    if LIVEKIT_AVAILABLE:
-        return EmotionTTSPlugin(**kwargs)
-    else:
-        return EmotionTTS(**kwargs)
+    if not LIVEKIT_AVAILABLE:
+        raise ImportError("livekit-agents not installed")
+    return EmotionTTSPlugin(**kwargs)

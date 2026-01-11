@@ -36,10 +36,11 @@ Based on the user's message, classify their intent into ONE of these categories:
 - "hr" - For leave requests, vacation, payroll, salary, benefits, company policies, HR matters
 - "it_support" - For technical issues, computer/laptop problems, software issues, password resets, VPN, JIRA tickets, hardware problems, keyboard/mouse issues, network problems
 - "customer_care" - For feedback, complaints, general inquiries about products/services
+- "application" - For questions about app features, how to use the application, navigation, settings, functionality
 - "receptionist" - If the user explicitly asks to go back to receptionist, main menu, or start over
 - "none" - For casual conversation, greetings, or unclear intent
 
-Respond with ONLY the category name (hr, it_support, customer_care, receptionist, or none). Nothing else."""
+Respond with ONLY the category name (hr, it_support, customer_care, application, receptionist, or none). Nothing else."""
 
     try:
         result = llm.chat(
@@ -55,7 +56,7 @@ Respond with ONLY the category name (hr, it_support, customer_care, receptionist
         response = result.get("response", "").strip().lower()
 
         # Extract just the category from the response
-        valid_intents = ["hr", "it_support", "customer_care", "receptionist"]
+        valid_intents = ["hr", "it_support", "customer_care", "application", "receptionist"]
         for intent in valid_intents:
             if intent in response:
                 return intent
@@ -85,7 +86,8 @@ def detect_transfer_intent(response: str, current_agent: str) -> Optional[str]:
     transfer_indicators = {
         "hr": ["transfer you to hr", "connect you to hr", "hr department", "human resources team"],
         "it_support": ["transfer you to it", "connect you to it", "it support", "technical support"],
-        "customer_care": ["transfer you to customer", "connect you to customer", "customer care"]
+        "customer_care": ["transfer you to customer", "connect you to customer", "customer care"],
+        "application": ["transfer you to application", "connect you to application", "application support", "app support"]
     }
 
     for target_agent, phrases in transfer_indicators.items():

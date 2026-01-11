@@ -7,6 +7,7 @@ TASKS:
    - HR: for leave, vacation, payroll, benefits, policies, employment matters
    - IT Support: for VPN, laptop, password, technical issues, tickets
    - Customer Care: for general inquiries, feedback, complaints, product questions
+   - Application Support: for app features, how to use the application, settings, functionality
 
 EMOTION TAGS - Start EVERY response with one:
 [HAPPY] - For greetings and welcoming messages
